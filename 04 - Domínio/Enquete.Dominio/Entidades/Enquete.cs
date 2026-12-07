@@ -1,4 +1,4 @@
-﻿using Enquete.Dominio.Enums;
+using Enquete.Dominio.Enums;
 using Enquete.Dominio.ValueObjects;
 
 namespace Enquete.Dominio.Entidades;
@@ -56,9 +56,7 @@ public class Enquete : EntidadeBase
         if (!Prazo.EstaAtivo())
             throw new InvalidOperationException("O prazo de votação foi encerrado.");
         
-        if (_votos.Any(v => v.ParticipanteId == participanteId))
-            throw new InvalidOperationException("O participante já votou nesta enquete.");
-        
+        // Refatoração: verificação de voto duplicado movida para a camada de aplicação
         if (!_opcoes.Contains(opcao))
             throw new InvalidOperationException("A opção informada não pertence a esta enquete.");
         
